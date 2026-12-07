@@ -1,0 +1,16 @@
+{
+  "name": "seatin",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "dev": "concurrently -k -n backend,frontend -c blue,green \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev -- -H 0.0.0.0",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "start": "concurrently -k -n backend,frontend \"npm --prefix backend start\" \"npm --prefix frontend start -- -H 0.0.0.0\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

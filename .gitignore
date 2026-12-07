@@ -1,0 +1,20 @@
+# thu vien
+node_modules/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# backend
+backend/dist/
+backend/data/
+
+# khac
+.DS_Store
+*.pem
+npm-debug.log*
+.env*
+!.env.example
+.vercel

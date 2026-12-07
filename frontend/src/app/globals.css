@@ -1,0 +1,578 @@
+@import "tailwindcss";
+
+/* Mau lay tu logo TDTU: xanh #0067ac va do #de412e. Vang chi dung cho "ghe da co nguoi" */
+@theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-head), var(--font-body), sans-serif;
+  /* co chu nho lon hon: xs 14px, sm 15.5px voi goc 17px ben duoi */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.9125rem;
+  --text-sm--line-height: 1.45;
+  --color-ink: #0f2540;
+  --color-night: #0b2c4f;
+  --color-night-2: #12406f;
+  --color-lamp: #ffc93c;
+  --color-body: #556070;
+  --color-muted: #687384; /* dam hon de chu nho du tuong phan */
+  --color-line: #e3e8ef;
+  --color-paper: #eef2f7;
+  --color-hall: #0067ac;
+  --color-hall-deep: #00528a;
+  --color-hall-bright: #2b8fd9;
+  --color-hall-soft: #e6f1f9;
+  --color-hall-mist: #b9d5ec;
+  --color-tdt-red: #de412e;
+  --color-red-soft: #fcebe8;
+  --color-ok: #138a5b;
+  --color-ok-soft: #e5f5ee;
+  --color-warn: #b86e00;
+  --color-warn-soft: #fff3e0;
+  --color-bad: #c8321f;
+  --color-bad-soft: #fcebe8;
+}
+
+/* Font tieu de dung chung: Be Vietnam Pro o moi trang.
+   Rieng trang sinh vien (.soar) giu font chu hep cu. */
+:root { --font-head: var(--font-body); --head-track: -0.02em; }
+.soar { --font-head: var(--font-sign); --head-track: 0.005em; }
+
+html {
+  font-size: 106.25%; /* goc 17px: moi kich thuoc theo rem lon them ~6% */
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  background: var(--color-paper);
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  overscroll-behavior-y: none;
+}
+/* thanh cuon mong, it noi bat */
+* { scrollbar-width: thin; scrollbar-color: #c9ced8 transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #c9ced8; border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: #aab1bd; }
+::-webkit-scrollbar-track { background: transparent; }
+h1, h2, h3, .font-display { font-family: var(--font-head), sans-serif; letter-spacing: var(--head-track); }
+h1 { font-weight: 700; }
+h2 { font-weight: 700; }
+
+@layer components {
+  /* be mat phang: vien manh, khong do bong */
+  .card {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 0 0 1px var(--color-line), 0 1px 2px rgb(15 37 64 / 0.03);
+  }
+  .tile {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px var(--color-line);
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    color: #fff;
+    font-weight: 600;
+    background: var(--color-hall);
+    box-shadow: 0 1px 2px rgb(0 82 138 / 0.3);
+    transition: background 0.15s, transform 0.1s;
+  }
+  .btn-primary:hover { background: var(--color-hall-deep); }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-primary:disabled { opacity: 0.6; }
+  .btn-soft {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background: #fff;
+    color: var(--color-ink);
+    font-weight: 600;
+    box-shadow: 0 0 0 1px var(--color-line);
+  }
+  .btn-soft:hover { background: #f8f9fb; }
+  .field {
+    width: 100%;
+    border-radius: 14px;
+    background: var(--color-paper);
+    padding: 0.9rem 1.1rem;
+    font-size: 1.125rem;
+    border: 1.5px solid transparent;
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .field::placeholder { color: #b3b8c2; }
+  .field:focus, .field:focus-visible { outline: none; }
+  .field:focus { background: #fff; border-color: var(--color-hall-bright); box-shadow: 0 0 0 4px rgb(43 143 217 / 0.15); }
+  .icon-chip {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+  }
+  /* tieu de lon, hai tong mau qua .soft */
+  .display {
+    font-family: var(--font-head), sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+  .display .soft { color: #9aa5b4; }
+  .num {
+    font-family: var(--font-head), sans-serif;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+  .num .unit { color: #9aa5b4; font-weight: 600; }
+  /* khoi xanh dam thuong hieu, sang nhe o goc tren phai */
+  .hero-glass {
+    background:
+      radial-gradient(110% 80% at 100% 0%, rgb(43 143 217 / 0.35), transparent 60%),
+      var(--color-night);
+  }
+  /* logo nen trang dat tren nen toi */
+  .logo-chip { display: inline-flex; width: fit-content; align-items: center; border-radius: 12px; background: #fff; padding: 0.3rem 0.55rem; }
+}
+
+.tnum { font-variant-numeric: tabular-nums; }
+
+:focus-visible {
+  outline: 2px solid var(--color-hall-bright);
+  outline-offset: 2px;
+}
+
+@keyframes rise {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.rise { animation: rise 0.4s cubic-bezier(.2,.8,.2,1); }
+
+@keyframes seat-ping {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(222 65 46 / 0.7); }
+  50% { box-shadow: 0 0 0 6px rgb(222 65 46 / 0); }
+}
+.seat-ping { animation: seat-ping 1.6s ease-in-out infinite; }
+
+@keyframes live-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.live-dot { animation: live-dot 1.8s ease-in-out infinite; }
+
+/* trang dang nhap: luoi cham mo va quang do o goc duoi */
+.hero-login::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 50% at 0% 100%, rgb(222 65 46 / 0.22), transparent 70%),
+    radial-gradient(circle, rgb(255 255 255 / 0.09) 1px, transparent 1.2px) 0 0 / 22px 22px;
+  mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 80%, transparent);
+  pointer-events: none;
+}
+@keyframes hero-seat-fill {
+  0%, 20% { fill: rgb(255 255 255 / 0.13); }
+  30%, 85% { fill: #2b8fd9; }
+  100% { fill: rgb(255 255 255 / 0.13); }
+}
+.hero-seat-fill { animation: hero-seat-fill 9s ease-in-out infinite; }
+@keyframes hero-ping {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(2.8); opacity: 0; }
+}
+.hero-ping { transform-box: fill-box; transform-origin: center; animation: hero-ping 1.8s ease-out infinite; }
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.hero-float { animation: hero-float 6s ease-in-out infinite; }
+.hero-float-late { animation-delay: -3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .seat-ping, .live-dot, .hero-seat-fill, .hero-ping, .hero-float { animation: none; }
+}
+
+/* ---- Trang thai ghe tren so do ----
+   Moi trang thai khac nhau ca hinh dang lan mau, nen van doc duoc khi in
+   den trang hoac voi nguoi mu mau:
+   free     tron mau nhat, chim vao nen
+   selected tron xanh thuong hieu + vien day, luon co so
+   taken    VUONG xam dam + ✕
+   current  tron vien dut (ghe hien tai cua sinh vien)               */
+.seat-hit { padding: 6px; cursor: pointer; border-radius: 12px; }
+.seat-hit[aria-disabled] { cursor: not-allowed; }
+.seat-hit:focus-visible { outline: 2px solid var(--color-hall-bright); outline-offset: -2px; }
+.seat {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  font-family: var(--font-head), sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.12s, background-color 0.12s, box-shadow 0.12s;
+}
+.seat-hit:not([aria-disabled]):active .seat { transform: scale(0.9); }
+.seat-num { opacity: 0; transition: opacity 0.15s; }
+[data-detail] .seat-num { opacity: 1; }
+
+.seat-free { background: #d6e7f5; color: var(--color-hall); }
+.seat-hit:not([aria-disabled]):hover .seat-free { background: #c3dbef; }
+.seat-selected { background: var(--color-hall); color: #fff; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--color-hall); }
+.seat-selected .seat-num { opacity: 1; }
+.seat-taken {
+  color: #fff;
+  border-radius: 5px;
+  background: repeating-linear-gradient(135deg, #5b6273 0 4px, #4b5263 4px 8px); /* xam soc cheo */
+}
+.seat-blocked { color: #6b7280; border-radius: 5px; background: repeating-linear-gradient(135deg, #e3e6eb 0 4px, #cfd4dc 4px 8px); }
+.seat-vip { background: #f6c445; color: #5b3d00; border-radius: 10px 10px 4px 4px; box-shadow: inset 0 -3px 0 #d9a21b; }
+.seat-current { background: #fff; color: var(--color-hall); box-shadow: inset 0 0 0 2px var(--color-hall); outline: 2px dashed var(--color-hall); outline-offset: 2px; }
+.seat-current .seat-num { opacity: 1; }
+/* so do cho admin */
+.seat-in { background: var(--color-hall); color: #fff; border-radius: 5px; }
+.seat-missing { background: #dfe2e8; color: #6b7280; }
+.seat-other { background: #f1f2f5; color: #9aa3b2; box-shadow: inset 0 0 0 1.5px #e3e6eb; border-radius: 6px; }
+.seat-paint { color: #fff; }
+.seat-empty { background: transparent; box-shadow: inset 0 0 0 1.5px #c3c8d1; }
+.seat-latest { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--color-tdt-red); }
+.seat-picked { outline: 3px solid var(--color-hall-bright); outline-offset: 3px; }
+
+.seatgrid-anim { transition: transform 0.32s cubic-bezier(.2,.8,.2,1); }
+.seatgrid-anim-label { transition: top 0.32s cubic-bezier(.2,.8,.2,1), left 0.32s cubic-bezier(.2,.8,.2,1), height 0.32s cubic-bezier(.2,.8,.2,1); }
+@media (prefers-reduced-motion: reduce) {
+  .seatgrid-anim, .seatgrid-anim-label, .seat, .seat-num { transition: none; }
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+.sheet-up { animation: sheet-up 0.32s cubic-bezier(.2,.8,.2,1); }
+@media (prefers-reduced-motion: reduce) { .sheet-up { animation: none; } }
+
+/* admin: dau hieu them chong len trang thai ghe */
+.seat-vipmark { box-shadow: inset 0 0 0 2.5px #e0a91f; }
+.seat-held { background: #fff3e0; color: var(--color-warn); box-shadow: inset 0 0 0 2px var(--color-warn); animation: live-dot 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .seat-held { animation: none; } }
+
+/* ---- Giao dien toi cho trang sinh vien (/checkin) ----
+   Tong mau TDTU: nen xanh than, quang xanh TDTU phia tren, chut do TDTU o goc duoi, the kinh vien manh,
+   the chinh vien xanh phat sang. Chi dung trong .soar.                */
+.soar {
+  --soar-bg: #020d1a;
+  --soar-blue: #2b93dc;
+  --soar-cyan: #7cc7f2;
+  --soar-text-2: rgb(210 228 245 / 0.66);
+  background:
+    radial-gradient(90% 55% at 50% -8%, rgb(0 103 172 / 0.65) 0%, rgb(0 62 110 / 0.35) 38%, transparent 72%),
+    radial-gradient(60% 40% at 100% 30%, rgb(43 147 220 / 0.12), transparent 70%),
+    radial-gradient(55% 35% at 0% 92%, rgb(222 65 46 / 0.16), transparent 70%),
+    var(--soar-bg);
+  color: #f2f7fc;
+  color-scheme: dark;
+}
+.soar-headline {
+  font-family: var(--font-body), sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+.soar-headline .dim { color: rgb(170 205 235 / 0.55); }
+.soar .glass {
+  position: relative;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.065), rgb(255 255 255 / 0.025));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.soar .glass-inset {
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.035);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+/* the chinh: vien xanh TDTU phat sang */
+.soar .glow-card {
+  position: relative;
+  border-radius: 26px;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgb(43 147 220 / 0.22), transparent 60%),
+    linear-gradient(180deg, #06203a, #031322);
+  box-shadow:
+    inset 0 0 0 1px rgb(120 190 240 / 0.55),
+    0 0 0 1px rgb(43 147 220 / 0.15),
+    0 0 40px -6px rgb(43 147 220 / 0.55),
+    0 30px 60px -30px rgb(0 0 0 / 0.8);
+}
+.soar .btn-glow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 14px;
+  color: #fff;
+  font-weight: 600;
+  background: linear-gradient(180deg, #2b93dc, #0067ac);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 10px 30px -8px rgb(43 147 220 / 0.7);
+  transition: filter 0.15s, transform 0.1s;
+}
+.soar .btn-glow:hover { filter: brightness(1.08); }
+.soar .btn-glow:active { transform: scale(0.98); }
+.soar .btn-glow:disabled { opacity: 0.5; box-shadow: none; }
+.soar .btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 14px;
+  color: #e6f1fb;
+  font-weight: 600;
+  background: rgb(255 255 255 / 0.03);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+  transition: background 0.15s;
+}
+.soar .btn-ghost:hover { background: rgb(255 255 255 / 0.07); }
+.soar .field-dark {
+  width: 100%;
+  border-radius: 14px;
+  background: rgb(0 0 0 / 0.35);
+  color: #fff;
+  padding: 0.95rem 1.1rem;
+  font-size: 1.125rem;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  outline: none;
+  transition: box-shadow 0.15s, background 0.15s;
+}
+.soar .field-dark::placeholder { color: rgb(200 220 240 / 0.3); }
+.soar .field-dark:focus {
+  background: rgb(0 30 60 / 0.6);
+  box-shadow: inset 0 0 0 1.5px var(--soar-blue), 0 0 0 4px rgb(43 147 220 / 0.18), 0 0 24px -4px rgb(43 147 220 / 0.5);
+}
+.soar :focus-visible { outline-color: var(--soar-cyan); }
+.soar .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  color: rgb(220 235 248 / 0.85);
+}
+.soar .pill-light {
+  border-radius: 9px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background: #fff;
+  color: #0f2540;
+}
+/* vong xanh la co dau tick nhu bang "Behavioral Trends" */
+.soar .ok-ring {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 9999px;
+  color: #4ade80;
+  background: rgb(74 222 128 / 0.1);
+  box-shadow: inset 0 0 0 1.5px rgb(74 222 128 / 0.7), 0 0 16px -2px rgb(74 222 128 / 0.5);
+}
+.soar .warn-ring {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 9999px;
+  color: #fbbf5a;
+  background: rgb(251 191 90 / 0.1);
+  box-shadow: inset 0 0 0 1.5px rgb(251 191 90 / 0.7), 0 0 16px -2px rgb(251 191 90 / 0.45);
+}
+.soar .bad-ring {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 9999px;
+  color: #ff6b7a;
+  background: rgb(255 107 122 / 0.1);
+  box-shadow: inset 0 0 0 1.5px rgb(255 107 122 / 0.7), 0 0 16px -2px rgb(255 107 122 / 0.45);
+}
+.soar .grad-num {
+  background: linear-gradient(180deg, #ffffff 0%, #9fd3f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---- Phong cach chung cua cac trang BTC ----
+   Nen xam xanh nhat, the trang bo goc lon, tab dang vien thuoc, thanh icon mong ben trai. */
+.kpi {
+  font-family: var(--font-head), sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.kpi .unit { color: #9aa5b4; font-weight: 600; }
+.pill-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 9999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.9125rem;
+  font-weight: 500;
+  color: var(--color-body);
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+.pill-tab:hover { color: var(--color-ink); background: #fff; }
+.pill-tab[aria-current] { background: var(--color-hall); color: #fff; font-weight: 600; box-shadow: 0 4px 12px -4px rgb(0 103 172 / 0.55); }
+.rail-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 14px;
+  color: #7b8798;
+  transition: background 0.15s, color 0.15s;
+}
+.rail-btn:hover { background: var(--color-hall-soft); color: var(--color-hall); }
+.rail-btn[aria-current] { background: var(--color-hall); color: #fff; }
+/* nhan hien khi re chuot len icon */
+.rail-btn .tip {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  translate: 0 -50%;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  background: var(--color-ink);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+  z-index: 50;
+}
+.rail-btn:hover .tip, .rail-btn:focus-visible .tip { opacity: 1; }
+/* thanh ben mo rong: chu nam canh icon, an nhan noi */
+.rail-btn .lbl { display: none; }
+.rail-btn.wide {
+  display: flex;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0 0.85rem;
+  font-size: 0.9125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.rail-btn.wide[aria-current] { font-weight: 600; }
+.rail-btn.wide .lbl { display: inline; overflow: hidden; text-overflow: ellipsis; }
+.rail-btn.wide .tip { display: none; }
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background: #fff;
+  color: var(--color-ink);
+  box-shadow: 0 0 0 1px var(--color-line);
+  transition: background 0.15s;
+}
+.icon-btn:hover { background: var(--color-paper); }
+/* the thong ke noi bat: nen xanh TDTU */
+.stat-hero {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(255 255 255 / 0.16), transparent 55%),
+    var(--color-hall);
+  color: #fff;
+  border-radius: 18px;
+  box-shadow: 0 12px 28px -14px rgb(0 103 172 / 0.8);
+}
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 9999px;
+  padding: 0.12rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.delta-up { background: var(--color-ok-soft); color: var(--color-ok); }
+.delta-down { background: var(--color-red-soft); color: var(--color-bad); }
+.delta-flat { background: var(--color-paper); color: var(--color-muted); }
+.stat-hero .delta { background: rgb(255 255 255 / 0.18); color: #fff; }
+
+/* ---- Man hinh vinh danh (/honor) ----
+   Nen xanh than TDTU, quang vang o giua san khau, the kinh mo. */
+.stage-bg {
+  background:
+    radial-gradient(60% 50% at 50% 42%, rgb(255 201 60 / 0.13), transparent 70%),
+    radial-gradient(90% 60% at 50% -10%, rgb(0 103 172 / 0.6), transparent 70%),
+    radial-gradient(50% 40% at 100% 100%, rgb(222 65 46 / 0.14), transparent 70%),
+    #061a30;
+}
+/* nhan "Vinh danh": chu vang giua hai gach mo dan */
+.stage-kicker::before,
+.stage-kicker::after {
+  content: "";
+  width: 3.5em;
+  height: 1px;
+  background: linear-gradient(to right, transparent, currentColor);
+}
+.stage-kicker::after { transform: scaleX(-1); }
+.stage-card {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.03));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), 0 30px 60px -30px rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.stage-avatar {
+  color: #fff;
+  background: linear-gradient(145deg, #2b93dc, #0067ac 60%, #00467a);
+  box-shadow: 0 0 0 4px rgb(255 201 60 / 0.9), 0 0 40px -4px rgb(255 201 60 / 0.55);
+}
+.stage-trophy {
+  color: #3b2a00;
+  background: radial-gradient(circle at 35% 30%, #ffe08a, #ffc93c 55%, #d99a12);
+  box-shadow: 0 0 0 10px rgb(255 201 60 / 0.12), 0 0 80px -6px rgb(255 201 60 / 0.6);
+}
+
+/* ghe co sinh vien duoc vinh danh: ngoi sao vang o goc tren phai */
+.seat-honor { position: relative; overflow: visible; }
+.seat-honor::after {
+  content: "★";
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 9999px;
+  background: var(--color-lamp);
+  color: #5b3d00;
+  font-size: 9px;
+  line-height: 1;
+  box-shadow: 0 0 0 1.5px #fff;
+}
